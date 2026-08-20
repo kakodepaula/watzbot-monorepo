@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# turbo
+.turbo/
+
+# next.js
+.next/
+out/
+
+# nest / node build output
+dist/
+build/
+
+# env files
+.env
+.env*.local
+!.env.example
+
+# prisma
+apps/api/generated/
+
+# postgres data volume (bind mount, if ever used)
+.pgdata/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editors / os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# testing
+coverage/

@@ -1,0 +1,27 @@
+{
+  "name": "watzbot-monorepo",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {
+    "dev": "pnpm db:up && turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "check-types": "turbo run check-types",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:reset": "docker compose down -v",
+    "db:generate": "turbo run db:generate --filter=api",
+    "db:migrate:dev": "pnpm db:up && turbo run db:migrate:dev --filter=api",
+    "db:studio": "turbo run db:studio --filter=api"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.11",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.2"
+  }
+}
