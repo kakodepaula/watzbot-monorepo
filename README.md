@@ -41,7 +41,7 @@ pnpm db:migrate:dev
 | ---------------------- | ---------------------------------------------------------------|
 | `pnpm dev`              | Start Postgres (Docker) + api/web/admin in dev mode, in parallel |
 | `pnpm build`            | Build all apps and packages                                    |
-| `pnpm lint`             | Lint all apps and packages                                     |
+| `pnpm lint`             | Lint the whole repo (single root ESLint config)                 |
 | `pnpm check-types`      | Type-check all apps and packages                                |
 | `pnpm db:up`            | Start only the Postgres container                               |
 | `pnpm db:down`          | Stop the Postgres container                                     |
@@ -61,10 +61,17 @@ packages/
   ui/       Shared component library (@repo/ui), consumed by web and admin
 docker-compose.yml   Local Postgres for development
 turbo.json            Turborepo task pipeline
+.gitignore            Single, repo-wide gitignore (no per-app copies)
+eslint.config.mjs     Single, repo-wide ESLint config (no per-app copies)
 ```
 
 ## Notes
 
+- There is one `.gitignore` and one `eslint.config.mjs` at the repo root covering every app
+  and package — apps don't carry their own copies. The root ESLint config scopes different
+  rule sets by path: `eslint-config-next` for `apps/web`/`apps/admin`, a type-checked
+  `typescript-eslint` + Prettier setup for `apps/api`, and a plain `typescript-eslint` setup
+  for `packages/ui`.
 - The Postgres container is published on host port `5433` (not the default `5432`) to avoid
   clashing with other local Postgres instances. Adjust `docker-compose.yml` and
   `apps/api/.env` together if you change it.
